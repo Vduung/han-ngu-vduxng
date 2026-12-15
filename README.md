@@ -24,7 +24,6 @@ Cấu trúc thư mục tài liệu:
 | Kho từ & Flashcard SRS | Luyện viết chữ Hán (田字格) | Tiến độ & Chuỗi ngày học |
 | :---: | :---: | :---: |
 | [screenshots/flashcard.png] | [screenshots/writing.png] | [screenshots/dashboard.png] |
-
 ---
 
 ## ✨ Tính năng chính
