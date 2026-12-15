@@ -145,16 +145,40 @@
     <section id="tab-vocab" class="tab-panel space-y-5">
       <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-3 sm:p-4 shadow-sm space-y-2.5 lg:space-y-0 lg:flex lg:items-center lg:justify-between lg:gap-3">
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center gap-2 w-full">
-          <select id="vocab-book-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[40px]">
-            <option value="all">Tất cả 4 quyển sách</option>
-            <option value="red">Quyển Đỏ (Nghe Nói Nhập Môn)</option>
-            <option value="yellow">Quyển Vàng (Đọc Viết Nhập Môn)</option>
-            <option value="blue">Quyển Xanh (Nghe Nói Cơ Sở)</option>
-            <option value="purple">Quyển Tím (Đọc Viết Cơ Sở)</option>
-          </select>
-          <select id="vocab-lesson-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px]">
-            <option value="all">Tất cả các bài (1–15)</option>
-          </select>
+          <div id="vocab-book-ms" class="ms-dropdown relative w-full lg:w-auto">
+            <button id="vocab-book-btn" type="button" class="w-full lg:w-auto lg:min-w-[180px] px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px] flex items-center justify-between gap-2 text-left transition hover:border-stone-300 dark:hover:border-stone-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <span id="vocab-book-label" class="truncate">Tất cả 4 quyển sách</span>
+              <i data-lucide="chevron-down" class="ms-chevron w-4 h-4 shrink-0 text-stone-400 transition-transform duration-150"></i>
+            </button>
+            <div id="vocab-book-panel" class="ms-panel hidden absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-xl p-2 space-y-1">
+              <button type="button" data-ms-all="vocab:book" class="ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                <span>Tất cả 4 quyển sách</span>
+                <span class="ms-check-dot w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+              <div class="h-px bg-stone-100 dark:bg-stone-800 my-1"></div>
+              <div id="vocab-book-options" class="space-y-1"></div>
+            </div>
+          </div>
+          <div id="vocab-lesson-ms" class="ms-dropdown relative w-full lg:w-auto">
+            <button id="vocab-lesson-btn" type="button" class="w-full lg:w-auto lg:min-w-[175px] lg:max-w-[260px] px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px] flex items-center justify-between gap-2 text-left transition hover:border-stone-300 dark:hover:border-stone-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <span id="vocab-lesson-label" class="truncate">Tất cả các bài (1–15)</span>
+              <i data-lucide="chevron-down" class="ms-chevron w-4 h-4 shrink-0 text-stone-400 transition-transform duration-150"></i>
+            </button>
+            <div id="vocab-lesson-panel" class="ms-panel hidden absolute right-0 sm:left-0 top-full mt-1.5 z-50 w-72 sm:w-80 max-w-[calc(100vw-2rem)] max-h-[68vh] overflow-y-auto bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-xl p-2.5 space-y-2.5">
+              <div class="grid grid-cols-2 gap-1 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl">
+                <button type="button" data-ms-mode="vocab:shared" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold transition">Chung</button>
+                <button type="button" data-ms-mode="vocab:perBook" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold transition">Theo từng quyển</button>
+              </div>
+              <div id="vocab-lesson-shared-view" class="space-y-2">
+                <button type="button" data-ms-all="vocab:lesson" class="ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                  <span>Tất cả các bài (1–15)</span>
+                  <span class="ms-check-dot w-2 h-2 rounded-full bg-rose-500"></span>
+                </button>
+                <div id="vocab-lesson-grid" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+              <div id="vocab-lesson-perbook-view" class="hidden space-y-2.5"></div>
+            </div>
+          </div>
           <select id="vocab-status-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px]">
             <option value="all">Mọi trạng thái</option>
             <option value="due">Đến hạn ôn (SRS)</option>
@@ -172,8 +196,9 @@
             <i data-lucide="shuffle" class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400"></i> Xáo trộn
           </button>
           <div class="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl">
-            <button id="mode-flashcard-btn" type="button" class="px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition">Flashcards</button>
-            <button id="mode-list-btn" type="button" class="px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition">Danh sách</button>
+            <button id="mode-flashcard-btn" type="button" class="px-2.5 sm:px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition">Flashcards</button>
+            <button id="mode-list-btn" type="button" class="px-2.5 sm:px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition">Danh sách</button>
+            <button id="mode-quiz-btn" type="button" class="px-2.5 sm:px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition">Trắc nghiệm</button>
           </div>
         </div>
       </div>
@@ -258,10 +283,41 @@
               Thẻ sau <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
           </div>
+          <div class="hidden md:flex items-center justify-center gap-3 mt-2 text-[11px] text-stone-400 dark:text-stone-500">
+            <span>Phím tắt: <kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">Space</kbd> lật</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">→</kbd> chuyển</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">4</kbd> SRS</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">S</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono text-[10px]">R</kbd> nghe</span>
+          </div>
         </div>
       </div>
 
       <div id="vocab-list-view" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <div id="vocab-quiz-view" class="hidden max-w-xl mx-auto space-y-4">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl">
+              <button type="button" data-quiz-type="listen" class="quiz-type-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Nghe → Chữ</button>
+              <button type="button" data-quiz-type="meaning" class="quiz-type-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Nghĩa → Chữ</button>
+              <button type="button" data-quiz-type="hanzi" class="quiz-type-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Chữ → Nghĩa</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <span id="quiz-progress-text" class="text-stone-500 dark:text-stone-400">Câu 1 / 10</span>
+              <span id="quiz-score-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">0 đúng</span>
+            </div>
+          </div>
+
+          <div id="quiz-question-box" class="py-6 px-4 rounded-2xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200/80 dark:border-stone-700/80 text-center space-y-2"></div>
+
+          <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <div id="quiz-footer" class="hidden flex items-center justify-between gap-2 pt-1">
+            <span id="quiz-feedback-text" class="text-xs font-semibold"></span>
+            <button id="quiz-next-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition min-h-[38px] shrink-0">Câu tiếp theo</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: PINYIN & TONES -->
@@ -302,16 +358,40 @@
     <section id="tab-writing" class="tab-panel hidden space-y-5">
       <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-3 sm:p-4 shadow-sm space-y-2.5 lg:space-y-0 lg:flex lg:items-center lg:justify-between lg:gap-3">
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center gap-2 w-full">
-          <select id="writing-book-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[40px]">
-            <option value="all">Tất cả 4 quyển sách</option>
-            <option value="red">Quyển Đỏ (Nghe Nói Nhập Môn)</option>
-            <option value="yellow">Quyển Vàng (Đọc Viết Nhập Môn)</option>
-            <option value="blue">Quyển Xanh (Nghe Nói Cơ Sở)</option>
-            <option value="purple">Quyển Tím (Đọc Viết Cơ Sở)</option>
-          </select>
-          <select id="writing-lesson-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px]">
-            <option value="all">Tất cả các bài (1–15)</option>
-          </select>
+          <div id="writing-book-ms" class="ms-dropdown relative w-full lg:w-auto">
+            <button id="writing-book-btn" type="button" class="w-full lg:w-auto lg:min-w-[180px] px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px] flex items-center justify-between gap-2 text-left transition hover:border-stone-300 dark:hover:border-stone-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <span id="writing-book-label" class="truncate">Tất cả 4 quyển sách</span>
+              <i data-lucide="chevron-down" class="ms-chevron w-4 h-4 shrink-0 text-stone-400 transition-transform duration-150"></i>
+            </button>
+            <div id="writing-book-panel" class="ms-panel hidden absolute left-0 top-full mt-1.5 z-50 w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-xl p-2 space-y-1">
+              <button type="button" data-ms-all="writing:book" class="ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                <span>Tất cả 4 quyển sách</span>
+                <span class="ms-check-dot w-2 h-2 rounded-full bg-rose-500"></span>
+              </button>
+              <div class="h-px bg-stone-100 dark:bg-stone-800 my-1"></div>
+              <div id="writing-book-options" class="space-y-1"></div>
+            </div>
+          </div>
+          <div id="writing-lesson-ms" class="ms-dropdown relative w-full lg:w-auto">
+            <button id="writing-lesson-btn" type="button" class="w-full lg:w-auto lg:min-w-[175px] lg:max-w-[260px] px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px] flex items-center justify-between gap-2 text-left transition hover:border-stone-300 dark:hover:border-stone-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <span id="writing-lesson-label" class="truncate">Tất cả các bài (1–15)</span>
+              <i data-lucide="chevron-down" class="ms-chevron w-4 h-4 shrink-0 text-stone-400 transition-transform duration-150"></i>
+            </button>
+            <div id="writing-lesson-panel" class="ms-panel hidden absolute right-0 sm:left-0 top-full mt-1.5 z-50 w-72 sm:w-80 max-w-[calc(100vw-2rem)] max-h-[68vh] overflow-y-auto bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-xl p-2.5 space-y-2.5">
+              <div class="grid grid-cols-2 gap-1 bg-stone-100 dark:bg-stone-800 p-1 rounded-xl">
+                <button type="button" data-ms-mode="writing:shared" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold transition">Chung</button>
+                <button type="button" data-ms-mode="writing:perBook" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold transition">Theo từng quyển</button>
+              </div>
+              <div id="writing-lesson-shared-view" class="space-y-2">
+                <button type="button" data-ms-all="writing:lesson" class="ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                  <span>Tất cả các bài (1–15)</span>
+                  <span class="ms-check-dot w-2 h-2 rounded-full bg-rose-500"></span>
+                </button>
+                <div id="writing-lesson-grid" class="grid grid-cols-3 gap-1.5"></div>
+              </div>
+              <div id="writing-lesson-perbook-view" class="hidden space-y-2.5"></div>
+            </div>
+          </div>
           <select id="writing-status-filter" class="w-full lg:w-auto px-2.5 sm:px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-sm font-medium text-stone-700 dark:text-stone-200 min-h-[42px]">
             <option value="all">Mọi trạng thái</option>
             <option value="due">Đến hạn ôn (SRS)</option>
@@ -342,6 +422,9 @@
               <button id="writing-animate-btn" type="button" class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold inline-flex items-center gap-1.5 transition min-h-[38px]">
                 <i data-lucide="play" class="w-3.5 h-3.5"></i> Xem nét viết
               </button>
+              <button id="writing-quiz-btn" type="button" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold inline-flex items-center gap-1.5 transition min-h-[38px]">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Chấm nét
+              </button>
               <button id="writing-speak-btn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-semibold inline-flex items-center gap-1.5 transition min-h-[38px]">
                 <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe đọc
               </button>
@@ -357,6 +440,7 @@
             <canvas id="writing-canvas" class="relative z-20 w-full h-full cursor-crosshair block"></canvas>
           </div>
 
+          <div id="writing-quiz-status" class="hidden mt-2.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-xs font-medium text-emerald-800 dark:text-emerald-300 text-center"></div>
           <div id="writing-word-chars" class="mt-3 flex flex-wrap items-center justify-center gap-1.5"></div>
 
           <div class="mt-4 w-full max-w-[360px] flex flex-wrap items-center justify-between gap-2">
@@ -504,9 +588,18 @@
           <div id="stat-unmastered" class="mt-2 text-2xl font-bold text-amber-600 dark:text-amber-400">0</div>
           <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">Đỏ · Vàng · Xanh · Tím (60 bài)</p>
         </div>
-        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-4 shadow-sm flex flex-col justify-between">
+        <div class="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-4 shadow-sm flex flex-col justify-between gap-2">
           <div class="text-stone-500 dark:text-stone-400 text-xs font-medium">Quản lý dữ liệu</div>
-          <button id="reset-progress-btn" type="button" class="mt-3 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:text-rose-700 inline-flex items-center gap-1 min-h-[36px]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="export-backup-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[11px] font-semibold text-stone-700 dark:text-stone-200 inline-flex items-center gap-1 transition">
+              <i data-lucide="download" class="w-3 h-3"></i> Sao lưu
+            </button>
+            <button id="import-backup-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[11px] font-semibold text-stone-700 dark:text-stone-200 inline-flex items-center gap-1 transition">
+              <i data-lucide="upload" class="w-3 h-3"></i> Khôi phục
+            </button>
+            <input id="import-backup-input" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+          <button id="reset-progress-btn" type="button" class="text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:text-rose-700 inline-flex items-center gap-1">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Đặt lại toàn bộ tiến độ
           </button>
         </div>
@@ -3836,22 +3929,398 @@ window.VOCAB_PURPLE = [
       });
     }
 
-    function populateLessonFilters() {
-      let opts = '<option value="all">Tất cả các bài (1–15)</option>';
-      for (let i = 1; i <= 15; i++) opts += `<option value="${i}">Bài ${i}</option>`;
-      document.getElementById('vocab-lesson-filter').innerHTML = opts;
-      document.getElementById('writing-lesson-filter').innerHTML = opts;
+    const BOOK_OPTIONS = [
+      { key: 'red', short: 'Đỏ', label: 'Quyển Đỏ (Nghe Nói Nhập Môn)', dot: 'bg-rose-500' },
+      { key: 'yellow', short: 'Vàng', label: 'Quyển Vàng (Đọc Viết Nhập Môn)', dot: 'bg-amber-500' },
+      { key: 'blue', short: 'Xanh', label: 'Quyển Xanh (Nghe Nói Cơ Sở)', dot: 'bg-sky-500' },
+      { key: 'purple', short: 'Tím', label: 'Quyển Tím (Đọc Viết Cơ Sở)', dot: 'bg-purple-500' }
+    ];
+
+    const BOOK_LESSONS_MAP = {};
+    const multiFilters = {
+      vocab: { books: new Set(), lessons: new Set(), lessonMode: 'shared', perBookLessons: {} },
+      writing: { books: new Set(), lessons: new Set(), lessonMode: 'shared', perBookLessons: {} }
+    };
+
+    function closeAllMultiDropdowns(exceptId = null) {
+      document.querySelectorAll('.ms-dropdown').forEach(wrap => {
+        if (exceptId && wrap.id === exceptId) return;
+        const panel = wrap.querySelector('.ms-panel');
+        const chevron = wrap.querySelector('.ms-chevron');
+        if (panel) panel.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      });
     }
 
-    function filterWords(bookElId, lessonElId, statusElId, searchElId, shuffleArr) {
-      const book = document.getElementById(bookElId).value;
-      const lnum = document.getElementById(lessonElId).value;
+    function formatLessonRangeSummary(nums, allNums) {
+      if (nums.length === 0) return '0';
+      if (allNums && nums.length === allNums.length) return 'All';
+      const sorted = [...nums].sort((a, b) => a - b);
+      const ranges = [];
+      let start = sorted[0], prev = sorted[0];
+      for (let i = 1; i <= sorted.length; i++) {
+        if (i < sorted.length && sorted[i] === prev + 1) {
+          prev = sorted[i];
+        } else {
+          ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+          if (i < sorted.length) start = prev = sorted[i];
+        }
+      }
+      return ranges.join(',');
+    }
+
+    function renderPerBookView(scope) {
+      const container = document.getElementById(`${scope}-lesson-perbook-view`);
+      if (!container) return;
+      const { books, perBookLessons } = multiFilters[scope];
+      const activeBooks = books.size === 0 ? BOOK_OPTIONS : BOOK_OPTIONS.filter(b => books.has(b.key));
+
+      container.innerHTML = activeBooks.map(b => {
+        const allNums = BOOK_LESSONS_MAP[b.key] || [];
+        const selectedSet = perBookLessons[b.key] || new Set();
+        const isAll = selectedSet.size === allNums.length && allNums.length > 0;
+        const isNone = selectedSet.size === 0;
+        const pillsHtml = allNums.map(num => {
+          const active = selectedSet.has(num);
+          return `<button type="button" data-ms-pb-lesson="${scope}:${b.key}:${num}" class="py-1 rounded-lg border text-[11px] font-medium transition text-center min-h-[30px] ${
+            active
+              ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold'
+              : 'border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/80 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+          }">${num}</button>`;
+        }).join('');
+
+        return `
+          <div class="p-2 rounded-xl border border-stone-200/80 dark:border-stone-700/80 bg-stone-50/50 dark:bg-stone-800/40 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full ${b.dot} shrink-0"></span>
+                <span class="text-xs font-semibold text-stone-800 dark:text-stone-100 truncate">Quyển ${b.short}</span>
+                <span class="text-[10px] text-stone-400">(${selectedSet.size}/${allNums.length})</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-ms-pb-action="${scope}:${b.key}:all" class="px-2 py-0.5 rounded-md text-[10px] font-semibold transition ${
+                  isAll ? 'bg-rose-600 text-white' : 'bg-stone-200/80 dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-600'
+                }">Hết</button>
+                <button type="button" data-ms-pb-action="${scope}:${b.key}:none" class="px-2 py-0.5 rounded-md text-[10px] font-semibold transition ${
+                  isNone ? 'bg-stone-700 text-white dark:bg-stone-200 dark:text-stone-900' : 'bg-stone-200/80 dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-300 dark:hover:bg-stone-600'
+                }">Bỏ</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1">${pillsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-ms-pb-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [, bookKey, action] = btn.dataset.msPbAction.split(':');
+          const allNums = BOOK_LESSONS_MAP[bookKey] || [];
+          multiFilters[scope].perBookLessons[bookKey] = action === 'all' ? new Set(allNums) : new Set();
+          onMultiFilterChanged(scope);
+        });
+      });
+
+      container.querySelectorAll('[data-ms-pb-lesson]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [, bookKey, numStr] = btn.dataset.msPbLesson.split(':');
+          const num = Number(numStr);
+          const set = multiFilters[scope].perBookLessons[bookKey];
+          if (set.has(num)) set.delete(num);
+          else set.add(num);
+          onMultiFilterChanged(scope);
+        });
+      });
+    }
+
+    function syncMultiFilterUI(scope) {
+      const { books, lessons, lessonMode, perBookLessons } = multiFilters[scope];
+
+      // Book button
+      const bookBtn = document.getElementById(`${scope}-book-btn`);
+      const bookLabel = document.getElementById(`${scope}-book-label`);
+      if (books.size === 0) {
+        bookLabel.textContent = 'Tất cả 4 quyển sách';
+        bookBtn.classList.remove('border-rose-400', 'dark:border-rose-500/70', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'text-rose-700', 'dark:text-rose-200');
+      } else {
+        const selected = BOOK_OPTIONS.filter(b => books.has(b.key));
+        bookLabel.textContent = selected.length === 1
+          ? `Quyển ${selected[0].short}`
+          : `${selected.length} quyển (${selected.map(b => b.short).join(', ')})`;
+        bookBtn.classList.add('border-rose-400', 'dark:border-rose-500/70', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'text-rose-700', 'dark:text-rose-200');
+      }
+
+      const bookAllBtn = document.querySelector(`[data-ms-all="${scope}:book"]`);
+      if (bookAllBtn) {
+        const isAll = books.size === 0;
+        bookAllBtn.className = `ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition ${
+          isAll
+            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+            : 'text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+        }`;
+        const dot = bookAllBtn.querySelector('.ms-check-dot');
+        if (dot) dot.classList.toggle('opacity-0', !isAll);
+      }
+
+      document.querySelectorAll(`[data-ms-book^="${scope}:"]`).forEach(optBtn => {
+        const key = optBtn.dataset.msBook.split(':')[1];
+        const active = books.has(key);
+        optBtn.className = `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-medium transition ${
+          active
+            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold'
+            : 'text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800'
+        }`;
+        const box = optBtn.querySelector('.ms-box');
+        if (box) {
+          box.className = `ms-box w-4 h-4 rounded flex items-center justify-center border shrink-0 transition ${
+            active
+              ? 'bg-rose-600 border-rose-600 text-white'
+              : 'border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 text-transparent'
+          }`;
+        }
+      });
+
+      // Lesson mode tabs & views
+      document.querySelectorAll(`[data-ms-mode^="${scope}:"]`).forEach(tabBtn => {
+        const mode = tabBtn.dataset.msMode.split(':')[1];
+        const active = lessonMode === mode;
+        tabBtn.className = `px-2 py-1.5 rounded-lg text-[11px] font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm'
+            : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
+        }`;
+      });
+      document.getElementById(`${scope}-lesson-shared-view`).classList.toggle('hidden', lessonMode !== 'shared');
+      document.getElementById(`${scope}-lesson-perbook-view`).classList.toggle('hidden', lessonMode !== 'perBook');
+
+      // Lesson button label
+      const lessonBtn = document.getElementById(`${scope}-lesson-btn`);
+      const lessonLabel = document.getElementById(`${scope}-lesson-label`);
+      if (lessonMode === 'shared') {
+        if (lessons.size === 0) {
+          lessonLabel.textContent = 'Tất cả các bài (1–15)';
+          lessonBtn.title = 'Tất cả các bài (1–15)';
+          lessonBtn.classList.remove('border-rose-400', 'dark:border-rose-500/70', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'text-rose-700', 'dark:text-rose-200');
+        } else {
+          const sorted = [...lessons].sort((a, b) => a - b);
+          const txt = sorted.length <= 3 ? `Bài ${sorted.join(', ')}` : `Đã chọn ${sorted.length} bài`;
+          lessonLabel.textContent = txt;
+          lessonBtn.title = `Bài ${sorted.join(', ')}`;
+          lessonBtn.classList.add('border-rose-400', 'dark:border-rose-500/70', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'text-rose-700', 'dark:text-rose-200');
+        }
+      } else {
+        const activeBooks = books.size === 0 ? BOOK_OPTIONS : BOOK_OPTIONS.filter(b => books.has(b.key));
+        const parts = activeBooks.map(b => {
+          const allNums = BOOK_LESSONS_MAP[b.key] || [];
+          const sel = [...(perBookLessons[b.key] || [])];
+          return `${b.short}(${formatLessonRangeSummary(sel, allNums)})`;
+        });
+        const fullSummary = parts.join(' · ');
+        lessonLabel.textContent = fullSummary;
+        lessonBtn.title = fullSummary;
+        lessonBtn.classList.add('border-rose-400', 'dark:border-rose-500/70', 'bg-rose-50/70', 'dark:bg-rose-950/30', 'text-rose-700', 'dark:text-rose-200');
+        renderPerBookView(scope);
+      }
+
+      const lessonAllBtn = document.querySelector(`[data-ms-all="${scope}:lesson"]`);
+      if (lessonAllBtn) {
+        const isAll = lessons.size === 0;
+        lessonAllBtn.className = `ms-all-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold transition ${
+          isAll
+            ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+            : 'text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800'
+        }`;
+        const dot = lessonAllBtn.querySelector('.ms-check-dot');
+        if (dot) dot.classList.toggle('opacity-0', !isAll);
+      }
+
+      document.querySelectorAll(`[data-ms-lesson^="${scope}:"]`).forEach(pillBtn => {
+        const num = Number(pillBtn.dataset.msLesson.split(':')[1]);
+        const active = lessons.has(num);
+        pillBtn.className = `py-2 px-1 rounded-xl border text-xs font-medium transition text-center min-h-[36px] ${
+          active
+            ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-700 dark:text-rose-300 font-semibold'
+            : 'border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/80 text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800'
+        }`;
+      });
+    }
+
+    const FILTERS_STORAGE_KEY = 'han_ngu_studio_filters_v1';
+
+    function saveFiltersToStorage() {
+      try {
+        const payload = {
+          vocab: {
+            books: [...multiFilters.vocab.books],
+            lessons: [...multiFilters.vocab.lessons],
+            lessonMode: multiFilters.vocab.lessonMode,
+            perBookLessons: Object.fromEntries(Object.entries(multiFilters.vocab.perBookLessons).map(([k, s]) => [k, [...s]])),
+            status: document.getElementById('vocab-status-filter')?.value || 'all'
+          },
+          writing: {
+            books: [...multiFilters.writing.books],
+            lessons: [...multiFilters.writing.lessons],
+            lessonMode: multiFilters.writing.lessonMode,
+            perBookLessons: Object.fromEntries(Object.entries(multiFilters.writing.perBookLessons).map(([k, s]) => [k, [...s]])),
+            status: document.getElementById('writing-status-filter')?.value || 'all'
+          }
+        };
+        localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadFiltersFromStorage() {
+      try {
+        const raw = localStorage.getItem(FILTERS_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        ['vocab', 'writing'].forEach(scope => {
+          const saved = parsed?.[scope];
+          if (!saved) return;
+          if (Array.isArray(saved.books)) {
+            multiFilters[scope].books = new Set(saved.books.filter(k => BOOK_OPTIONS.some(b => b.key === k)));
+          }
+          if (Array.isArray(saved.lessons)) {
+            multiFilters[scope].lessons = new Set(saved.lessons.map(Number).filter(n => n >= 1));
+          }
+          if (saved.lessonMode === 'shared' || saved.lessonMode === 'perBook') {
+            multiFilters[scope].lessonMode = saved.lessonMode;
+          }
+          if (saved.perBookLessons && typeof saved.perBookLessons === 'object') {
+            BOOK_OPTIONS.forEach(b => {
+              if (Array.isArray(saved.perBookLessons[b.key])) {
+                multiFilters[scope].perBookLessons[b.key] = new Set(saved.perBookLessons[b.key].map(Number));
+              }
+            });
+          }
+          const statusEl = document.getElementById(`${scope}-status-filter`);
+          if (statusEl && saved.status) statusEl.value = saved.status;
+        });
+      } catch (e) {}
+    }
+
+    function onMultiFilterChanged(scope) {
+      saveFiltersToStorage();
+      syncMultiFilterUI(scope);
+      if (scope === 'vocab') {
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        if (state.vocabMode === 'quiz') initVocabQuiz();
+        renderVocab();
+      } else {
+        renderWritingList();
+      }
+    }
+
+    function populateLessonFilters() {
+      BOOK_OPTIONS.forEach(b => {
+        BOOK_LESSONS_MAP[b.key] = [...new Set(ALL_WORDS.filter(w => w.book === b.key).map(w => w.lessonNum))].sort((a, b) => a - b);
+      });
+      const maxLesson = Math.max(15, ...Object.values(BOOK_LESSONS_MAP).flat());
+
+      ['vocab', 'writing'].forEach(scope => {
+        BOOK_OPTIONS.forEach(b => {
+          multiFilters[scope].perBookLessons[b.key] = new Set(BOOK_LESSONS_MAP[b.key] || []);
+        });
+
+        const bookOptsEl = document.getElementById(`${scope}-book-options`);
+        bookOptsEl.innerHTML = BOOK_OPTIONS.map(b => `
+          <button type="button" data-ms-book="${scope}:${b.key}">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full ${b.dot} shrink-0"></span>
+              <span class="truncate">${b.label}</span>
+            </span>
+            <span class="ms-box">✓</span>
+          </button>
+        `).join('');
+
+        const lessonGridEl = document.getElementById(`${scope}-lesson-grid`);
+        let pills = '';
+        for (let i = 1; i <= maxLesson; i++) {
+          pills += `<button type="button" data-ms-lesson="${scope}:${i}">Bài ${i}</button>`;
+        }
+        lessonGridEl.innerHTML = pills;
+
+        ['book', 'lesson'].forEach(kind => {
+          const wrap = document.getElementById(`${scope}-${kind}-ms`);
+          const btn = document.getElementById(`${scope}-${kind}-btn`);
+          const panel = document.getElementById(`${scope}-${kind}-panel`);
+          const chevron = wrap.querySelector('.ms-chevron');
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = panel.classList.contains('hidden');
+            closeAllMultiDropdowns(wrap.id);
+            panel.classList.toggle('hidden', !isHidden);
+            if (chevron) chevron.classList.toggle('rotate-180', isHidden);
+          });
+        });
+
+        document.querySelectorAll(`[data-ms-mode^="${scope}:"]`).forEach(modeBtn => {
+          modeBtn.addEventListener('click', () => {
+            const mode = modeBtn.dataset.msMode.split(':')[1];
+            if (multiFilters[scope].lessonMode !== mode) {
+              multiFilters[scope].lessonMode = mode;
+              onMultiFilterChanged(scope);
+            }
+          });
+        });
+
+        document.querySelector(`[data-ms-all="${scope}:book"]`).addEventListener('click', () => {
+          multiFilters[scope].books.clear();
+          onMultiFilterChanged(scope);
+        });
+        document.querySelector(`[data-ms-all="${scope}:lesson"]`).addEventListener('click', () => {
+          multiFilters[scope].lessons.clear();
+          onMultiFilterChanged(scope);
+        });
+
+        bookOptsEl.querySelectorAll('[data-ms-book]').forEach(optBtn => {
+          optBtn.addEventListener('click', () => {
+            const key = optBtn.dataset.msBook.split(':')[1];
+            const set = multiFilters[scope].books;
+            if (set.has(key)) set.delete(key);
+            else set.add(key);
+            if (set.size === BOOK_OPTIONS.length) set.clear();
+            onMultiFilterChanged(scope);
+          });
+        });
+
+        lessonGridEl.querySelectorAll('[data-ms-lesson]').forEach(pillBtn => {
+          pillBtn.addEventListener('click', () => {
+            const num = Number(pillBtn.dataset.msLesson.split(':')[1]);
+            const set = multiFilters[scope].lessons;
+            if (set.has(num)) set.delete(num);
+            else set.add(num);
+            if (set.size === maxLesson) set.clear();
+            onMultiFilterChanged(scope);
+          });
+        });
+
+      });
+      loadFiltersFromStorage();
+      ['vocab', 'writing'].forEach(s => syncMultiFilterUI(s));
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.ms-dropdown')) closeAllMultiDropdowns();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllMultiDropdowns();
+      });
+    }
+
+    function filterWords(scope, statusElId, searchElId, shuffleArr) {
+      const { books, lessons, lessonMode, perBookLessons } = multiFilters[scope];
       const status = document.getElementById(statusElId).value;
       const q = document.getElementById(searchElId).value.trim().toLowerCase();
 
       let list = ALL_WORDS.filter(v => {
-        if (book !== 'all' && v.book !== book) return false;
-        if (lnum !== 'all' && v.lessonNum !== Number(lnum)) return false;
+        if (books.size > 0 && !books.has(v.book)) return false;
+        if (lessonMode === 'perBook') {
+          const bSet = perBookLessons[v.book];
+          if (!bSet || !bSet.has(v.lessonNum)) return false;
+        } else {
+          if (lessons.size > 0 && !lessons.has(v.lessonNum)) return false;
+        }
         const isMastered = state.masteredIds.includes(v.id);
         if (status === 'due' && !isWordDue(v.id)) return false;
         if (status === 'mastered' && !isMastered) return false;
@@ -3871,23 +4340,182 @@ window.VOCAB_PURPLE = [
     }
 
     function getFilteredVocab() {
-      return filterWords('vocab-book-filter', 'vocab-lesson-filter', 'vocab-status-filter', 'vocab-search', state.shuffledOrder);
+      return filterWords('vocab', 'vocab-status-filter', 'vocab-search', state.shuffledOrder);
     }
 
     function getFilteredWritingWords() {
-      return filterWords('writing-book-filter', 'writing-lesson-filter', 'writing-status-filter', 'writing-search', state.writingShuffledOrder);
+      return filterWords('writing', 'writing-status-filter', 'writing-search', state.writingShuffledOrder);
+    }
+
+    const quizState = {
+      type: 'listen',
+      questions: [],
+      index: 0,
+      correct: 0,
+      wrong: 0,
+      answered: false
+    };
+
+    function initVocabQuiz() {
+      const pool = getFilteredVocab();
+      quizState.index = 0;
+      quizState.correct = 0;
+      quizState.wrong = 0;
+      quizState.answered = false;
+
+      if (pool.length < 2) {
+        quizState.questions = [];
+        renderVocabQuiz();
+        return;
+      }
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+      quizState.questions = shuffled.map(target => {
+        const distractors = ALL_WORDS
+          .filter(w => w.id !== target.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return { target, options };
+      });
+      renderVocabQuiz();
+    }
+
+    function renderVocabQuiz() {
+      const qBox = document.getElementById('quiz-question-box');
+      const optGrid = document.getElementById('quiz-options-grid');
+      const footer = document.getElementById('quiz-footer');
+      const progEl = document.getElementById('quiz-progress-text');
+      const scoreEl = document.getElementById('quiz-score-badge');
+
+      document.querySelectorAll('.quiz-type-btn').forEach(btn => {
+        const active = btn.dataset.quizType === quizState.type;
+        btn.className = `quiz-type-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm'
+            : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white'
+        }`;
+      });
+
+      scoreEl.textContent = `${quizState.correct} đúng`;
+
+      if (quizState.questions.length === 0) {
+        progEl.textContent = '0 / 0';
+        qBox.innerHTML = `<div class="text-sm font-semibold text-stone-600 dark:text-stone-300">Cần ít nhất 2 từ trong bộ lọc hiện tại để tạo bài trắc nghiệm.</div>`;
+        optGrid.innerHTML = '';
+        footer.classList.add('hidden');
+        return;
+      }
+
+      if (quizState.index >= quizState.questions.length) {
+        const total = quizState.questions.length;
+        const pct = Math.round((quizState.correct / total) * 100);
+        progEl.textContent = `Hoàn thành`;
+        qBox.innerHTML = `
+          <div class="text-3xl font-bold text-rose-600 dark:text-rose-400">${quizState.correct} / ${total} (${pct}%)</div>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Bạn đã hoàn thành lượt ôn tập trắc nghiệm!</p>
+        `;
+        optGrid.innerHTML = '';
+        footer.classList.remove('hidden');
+        document.getElementById('quiz-feedback-text').textContent = 'Bấm để làm lượt câu hỏi mới';
+        document.getElementById('quiz-feedback-text').className = 'text-xs font-semibold text-stone-600 dark:text-stone-300';
+        document.getElementById('quiz-next-btn').textContent = 'Làm lượt mới';
+        return;
+      }
+
+      const current = quizState.questions[quizState.index];
+      const t = current.target;
+      progEl.textContent = `Câu ${quizState.index + 1} / ${quizState.questions.length}`;
+      footer.classList.add('hidden');
+      quizState.answered = false;
+
+      if (quizState.type === 'listen') {
+        qBox.innerHTML = `
+          <div class="text-xs text-stone-500 dark:text-stone-400">Nghe phát âm và chọn chữ Hán đúng</div>
+          <div class="flex items-center justify-center gap-2 pt-2">
+            <button id="quiz-speak-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe phát âm
+            </button>
+            <button id="quiz-speak-slow-btn" type="button" class="px-3 py-2.5 rounded-xl bg-white dark:bg-stone-700 border border-stone-200 dark:border-stone-600 text-stone-700 dark:text-stone-200 text-xs font-bold transition">0.7x</button>
+          </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        document.getElementById('quiz-speak-btn').addEventListener('click', () => speakChinese(t.hanzi, 0.95));
+        document.getElementById('quiz-speak-slow-btn').addEventListener('click', () => speakChinese(t.hanzi, 0.7));
+        speakChinese(t.hanzi, 0.95);
+      } else if (quizState.type === 'meaning') {
+        qBox.innerHTML = `
+          <div class="text-xs text-stone-500 dark:text-stone-400">Chọn chữ Hán tương ứng với nghĩa:</div>
+          <div class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100 pt-1">${escapeHtml(t.vi)}</div>
+        `;
+      } else {
+        qBox.innerHTML = `
+          <div class="text-xs text-stone-500 dark:text-stone-400">Chọn nghĩa đúng của từ sau:</div>
+          <div class="text-4xl font-bold hanzi pt-1">${formatToneHanziHTML(t.hanzi, t.pinyin, false)}</div>
+          ${state.showPinyin ? `<div class="text-sm font-semibold text-rose-600 dark:text-rose-400">${formatTonePinyinHTML(t.pinyin, false)}</div>` : ''}
+        `;
+      }
+
+      optGrid.innerHTML = current.options.map((opt, idx) => {
+        const label = quizState.type === 'hanzi'
+          ? `<span class="text-sm font-semibold">${escapeHtml(opt.vi)}</span>`
+          : `<span class="text-xl font-bold hanzi">${escapeHtml(opt.hanzi)}</span>${state.showPinyin ? `<span class="block text-xs text-stone-400 mt-0.5">${escapeHtml(opt.pinyin)}</span>` : ''}`;
+        return `<button type="button" data-quiz-opt="${idx}" class="quiz-opt-btn p-3.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:border-rose-400 dark:hover:border-rose-500 text-stone-800 dark:text-stone-100 text-center transition min-h-[60px] flex flex-col items-center justify-center">${label}</button>`;
+      }).join('');
+
+      optGrid.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizState.answered) return;
+          quizState.answered = true;
+          const chosenIdx = Number(btn.dataset.quizOpt);
+          const chosen = current.options[chosenIdx];
+          const isCorrect = chosen.id === t.id;
+
+          if (isCorrect) {
+            quizState.correct++;
+            recordStudyActivity(1);
+          } else {
+            quizState.wrong++;
+          }
+          scoreEl.textContent = `${quizState.correct} đúng`;
+
+          optGrid.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+            const optItem = current.options[i];
+            b.disabled = true;
+            if (optItem.id === t.id) {
+              b.className = 'quiz-opt-btn p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-center transition min-h-[60px] flex flex-col items-center justify-center';
+            } else if (i === chosenIdx) {
+              b.className = 'quiz-opt-btn p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200 text-center transition min-h-[60px] flex flex-col items-center justify-center';
+            } else {
+              b.classList.add('opacity-50');
+            }
+          });
+
+          speakChinese(t.hanzi, 0.95);
+          const fb = document.getElementById('quiz-feedback-text');
+          fb.textContent = isCorrect
+            ? `Chính xác! ${t.hanzi} (${t.pinyin}) — ${t.vi}`
+            : `Chưa đúng! Đáp án: ${t.hanzi} (${t.pinyin}) — ${t.vi}`;
+          fb.className = `text-xs font-semibold ${isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+          document.getElementById('quiz-next-btn').textContent = quizState.index + 1 >= quizState.questions.length ? 'Xem kết quả' : 'Câu tiếp theo';
+          footer.classList.remove('hidden');
+        });
+      });
     }
 
     function renderVocab() {
       const list = getFilteredVocab();
+      document.getElementById('vocab-flashcard-view').classList.toggle('hidden', state.vocabMode !== 'flashcard');
+      document.getElementById('vocab-list-view').classList.toggle('hidden', state.vocabMode !== 'list');
+      document.getElementById('vocab-quiz-view').classList.toggle('hidden', state.vocabMode !== 'quiz');
+
       if (state.vocabMode === 'flashcard') {
-        document.getElementById('vocab-flashcard-view').classList.remove('hidden');
-        document.getElementById('vocab-list-view').classList.add('hidden');
         renderFlashcard(list);
-      } else {
-        document.getElementById('vocab-flashcard-view').classList.add('hidden');
-        document.getElementById('vocab-list-view').classList.remove('hidden');
+      } else if (state.vocabMode === 'list') {
         renderVocabList(list);
+      } else {
+        if (quizState.questions.length === 0) initVocabQuiz();
+        else renderVocabQuiz();
       }
     }
 
@@ -4001,13 +4629,94 @@ window.VOCAB_PURPLE = [
     let strokes = [];
     let currentStroke = null;
     let activeWriter = null;
+    let writingQuizActive = false;
+
+    function updateWritingQuizBtnUI() {
+      const btn = document.getElementById('writing-quiz-btn');
+      const statusEl = document.getElementById('writing-quiz-status');
+      const box = document.getElementById('writing-stroke-anim');
+      const canvas = document.getElementById('writing-canvas');
+      if (!btn || !box || !canvas) return;
+      if (writingQuizActive) {
+        btn.className = 'px-3 py-2 rounded-xl bg-emerald-600 text-white border border-emerald-600 text-xs font-semibold inline-flex items-center gap-1.5 transition min-h-[38px] shadow-sm';
+        box.classList.remove('pointer-events-none');
+        canvas.classList.add('pointer-events-none');
+        if (statusEl) statusEl.classList.remove('hidden');
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold inline-flex items-center gap-1.5 transition min-h-[38px]';
+        box.classList.add('pointer-events-none');
+        canvas.classList.remove('pointer-events-none');
+        if (statusEl) statusEl.classList.add('hidden');
+      }
+    }
+
+    function startWritingQuiz() {
+      const ch = state.writingChar?.char;
+      if (!ch) return;
+      if (typeof HanziWriter === 'undefined') {
+        showToast('Chưa tải được dữ liệu chấm nét (cần kết nối mạng).');
+        writingQuizActive = false;
+        updateWritingQuizBtnUI();
+        return;
+      }
+      const box = document.getElementById('writing-stroke-anim');
+      const statusEl = document.getElementById('writing-quiz-status');
+      const ghost = document.getElementById('writing-ghost-char');
+      box.innerHTML = '';
+      if (ghost) ghost.classList.add('hidden');
+      strokes = [];
+      redrawCanvas();
+      updateWritingQuizBtnUI();
+      if (statusEl) statusEl.textContent = `Chấm nét chữ "${ch}": Vẽ từng nét theo đúng thứ tự (sai 2 lần sẽ gợi ý)`;
+
+      const size = Math.min(340, Math.max(220, box.parentElement.clientWidth || 320));
+      try {
+        activeWriter = HanziWriter.create('writing-stroke-anim', ch, {
+          width: size,
+          height: size,
+          padding: 18,
+          showCharacter: false,
+          showOutline: state.showGhost,
+          outlineColor: state.darkMode ? '#44403c' : '#d6d3d1',
+          strokeColor: state.darkMode ? '#fb7185' : '#e11d48',
+          highlightColor: state.darkMode ? '#fbbf24' : '#d97706',
+          drawingColor: state.darkMode ? '#f5f5f4' : '#1c1917',
+          drawingWidth: state.brushSize || 12,
+          showHintAfterMisses: 2,
+          highlightOnComplete: true,
+          onLoadCharDataError: () => {
+            writingQuizActive = false;
+            clearStrokeAnimation();
+            showToast(`Không có dữ liệu chấm nét cho "${ch}".`);
+          }
+        });
+        activeWriter.quiz({
+          onMistake: (strokeData) => {
+            if (statusEl) statusEl.textContent = `Nét ${strokeData.strokeNum + 1}: Chưa đúng thứ tự/hướng (lỗi ${strokeData.mistakesOnStroke} lần)`;
+          },
+          onCorrectStroke: (strokeData) => {
+            if (statusEl) statusEl.textContent = `Đúng nét ${strokeData.strokeNum + 1}! Còn ${strokeData.strokesRemaining} nét`;
+          },
+          onComplete: (summaryData) => {
+            recordStudyActivity(1);
+            if (statusEl) statusEl.textContent = `Hoàn thành chữ "${ch}" (${summaryData.totalMistakes} lỗi)! Bấm "Xóa bảng" để viết lại.`;
+            showToast(`Hoàn thành chữ "${ch}" (${summaryData.totalMistakes} lỗi)!`);
+          }
+        });
+      } catch (e) {
+        writingQuizActive = false;
+        clearStrokeAnimation();
+        showToast('Không thể khởi tạo chế độ chấm nét.');
+      }
+    }
 
     function clearStrokeAnimation() {
       const box = document.getElementById('writing-stroke-anim');
       if (box) box.innerHTML = '';
       activeWriter = null;
       const ghost = document.getElementById('writing-ghost-char');
-      if (ghost) ghost.classList.toggle('hidden', !state.showGhost);
+      if (ghost) ghost.classList.toggle('hidden', !state.showGhost || writingQuizActive);
+      updateWritingQuizBtnUI();
     }
 
     function playStrokeOrderAnimation() {
@@ -4206,6 +4915,7 @@ window.VOCAB_PURPLE = [
       } else {
         charsBox.innerHTML = '';
       }
+      if (writingQuizActive) startWritingQuiz();
     }
 
     function renderDashboard() {
@@ -4274,8 +4984,10 @@ window.VOCAB_PURPLE = [
 
       container.querySelectorAll('[data-jump-vocab-book]').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.getElementById('vocab-book-filter').value = btn.dataset.jumpVocabBook;
-          document.getElementById('vocab-lesson-filter').value = btn.dataset.jumpVocabLesson;
+          multiFilters.vocab.lessonMode = 'shared';
+          multiFilters.vocab.books = new Set(btn.dataset.jumpVocabBook && btn.dataset.jumpVocabBook !== 'all' ? [btn.dataset.jumpVocabBook] : []);
+          multiFilters.vocab.lessons = new Set(btn.dataset.jumpVocabLesson && btn.dataset.jumpVocabLesson !== 'all' ? [Number(btn.dataset.jumpVocabLesson)] : []);
+          syncMultiFilterUI('vocab');
           state.fcIndex = 0;
           state.fcFlipped = false;
           renderVocab();
@@ -4403,9 +5115,7 @@ window.VOCAB_PURPLE = [
         showToast('Đã đặt lại toàn bộ tiến độ, SRS và chuỗi.');
       });
 
-      ['vocab-book-filter', 'vocab-lesson-filter', 'vocab-status-filter'].forEach(id => {
-        document.getElementById(id).addEventListener('change', () => { state.fcIndex = 0; state.fcFlipped = false; renderVocab(); });
-      });
+      document.getElementById('vocab-status-filter').addEventListener('change', () => { saveFiltersToStorage(); state.fcIndex = 0; state.fcFlipped = false; if (state.vocabMode === 'quiz') initVocabQuiz(); else renderVocab(); });
       document.getElementById('vocab-search').addEventListener('input', () => { state.fcIndex = 0; state.fcFlipped = false; renderVocab(); });
 
       document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
@@ -4421,22 +5131,37 @@ window.VOCAB_PURPLE = [
         showToast('Đã xáo trộn thứ tự thẻ từ vựng!');
       });
 
-      document.getElementById('mode-flashcard-btn').addEventListener('click', () => {
-        state.vocabMode = 'flashcard';
-        document.getElementById('mode-flashcard-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition';
-        document.getElementById('mode-list-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition';
-        renderVocab();
+      function setVocabModeUI(mode) {
+        state.vocabMode = mode;
+        const activeCls = 'px-2.5 sm:px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition';
+        const idleCls = 'px-2.5 sm:px-3 py-2 whitespace-nowrap rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition';
+        document.getElementById('mode-flashcard-btn').className = mode === 'flashcard' ? activeCls : idleCls;
+        document.getElementById('mode-list-btn').className = mode === 'list' ? activeCls : idleCls;
+        document.getElementById('mode-quiz-btn').className = mode === 'quiz' ? activeCls : idleCls;
+        if (mode === 'quiz') initVocabQuiz();
+        else renderVocab();
+      }
+
+      document.getElementById('mode-flashcard-btn').addEventListener('click', () => setVocabModeUI('flashcard'));
+      document.getElementById('mode-list-btn').addEventListener('click', () => setVocabModeUI('list'));
+      document.getElementById('mode-quiz-btn').addEventListener('click', () => setVocabModeUI('quiz'));
+
+      document.querySelectorAll('.quiz-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizState.type = btn.dataset.quizType;
+          initVocabQuiz();
+        });
       });
-      document.getElementById('mode-list-btn').addEventListener('click', () => {
-        state.vocabMode = 'list';
-        document.getElementById('mode-list-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition';
-        document.getElementById('mode-flashcard-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition';
-        renderVocab();
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        if (quizState.index >= quizState.questions.length) {
+          initVocabQuiz();
+        } else {
+          quizState.index++;
+          renderVocabQuiz();
+        }
       });
 
-      ['writing-book-filter', 'writing-lesson-filter', 'writing-status-filter'].forEach(id => {
-        document.getElementById(id).addEventListener('change', () => renderWritingList());
-      });
+      document.getElementById('writing-status-filter').addEventListener('change', () => { saveFiltersToStorage(); renderWritingList(); });
       document.getElementById('writing-search').addEventListener('input', () => renderWritingList());
       document.getElementById('writing-shuffle-btn').addEventListener('click', () => {
         const ids = ALL_WORDS.map(w => w.id);
@@ -4505,15 +5230,124 @@ window.VOCAB_PURPLE = [
         });
       });
 
-      document.getElementById('writing-animate-btn').addEventListener('click', playStrokeOrderAnimation);
+      document.getElementById('writing-animate-btn').addEventListener('click', () => {
+        if (writingQuizActive) { writingQuizActive = false; clearStrokeAnimation(); }
+        playStrokeOrderAnimation();
+      });
+      document.getElementById('writing-quiz-btn').addEventListener('click', () => {
+        writingQuizActive = !writingQuizActive;
+        if (writingQuizActive) startWritingQuiz();
+        else clearStrokeAnimation();
+      });
       document.getElementById('writing-speak-btn').addEventListener('click', () => speakChinese(state.writingChar.speak));
       document.getElementById('writing-toggle-ghost').addEventListener('click', (e) => {
         state.showGhost = !state.showGhost;
-        document.getElementById('writing-ghost-char').classList.toggle('hidden', !state.showGhost);
+        document.getElementById('writing-ghost-char').classList.toggle('hidden', !state.showGhost || writingQuizActive);
         e.target.textContent = state.showGhost ? 'Ẩn chữ mẫu' : 'Hiện chữ mẫu';
+        if (writingQuizActive) startWritingQuiz();
       });
       document.getElementById('writing-undo').addEventListener('click', () => { strokes.pop(); redrawCanvas(); });
-      document.getElementById('writing-clear').addEventListener('click', () => { strokes = []; redrawCanvas(); clearStrokeAnimation(); });
+      document.getElementById('writing-clear').addEventListener('click', () => {
+        strokes = [];
+        redrawCanvas();
+        if (writingQuizActive) startWritingQuiz();
+        else clearStrokeAnimation();
+      });
+
+      document.getElementById('export-backup-btn').addEventListener('click', () => {
+        const backup = {
+          app: 'HanNguStudio',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          state: {
+            masteredIds: state.masteredIds,
+            srs: state.srs,
+            streak: state.streak,
+            darkMode: state.darkMode,
+            toneColors: state.toneColors,
+            audioMode: state.audioMode,
+            showPinyin: state.showPinyin,
+            showVi: state.showVi
+          }
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `han-ngu-studio-backup-${getDateKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file sao lưu tiến độ (.json)!');
+      });
+
+      document.getElementById('import-backup-btn').addEventListener('click', () => {
+        document.getElementById('import-backup-input').click();
+      });
+      document.getElementById('import-backup-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const s = parsed?.state || parsed;
+            if (!s || !Array.isArray(s.masteredIds) || typeof s.srs !== 'object') {
+              showToast('File sao lưu không hợp lệ.');
+              return;
+            }
+            state.masteredIds = s.masteredIds;
+            state.srs = s.srs;
+            if (s.streak) state.streak = s.streak;
+            if (typeof s.darkMode === 'boolean') state.darkMode = s.darkMode;
+            if (typeof s.toneColors === 'boolean') state.toneColors = s.toneColors;
+            if (s.audioMode) state.audioMode = s.audioMode;
+            if (typeof s.showPinyin === 'boolean') state.showPinyin = s.showPinyin;
+            if (typeof s.showVi === 'boolean') state.showVi = s.showVi;
+            saveState();
+            applyDarkMode();
+            updateStatsUI();
+            renderDashboard();
+            renderVocab();
+            renderWritingList();
+            showToast(`Đã khôi phục ${state.masteredIds.length} từ đã thuộc từ file sao lưu!`);
+          } catch (err) {
+            showToast('Không đọc được file sao lưu JSON.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (state.activeTab !== 'vocab' || state.vocabMode !== 'flashcard') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          state.fcFlipped = !state.fcFlipped;
+          renderVocab();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          document.getElementById('fc-prev').click();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          document.getElementById('fc-next').click();
+        } else if (e.key === '1') {
+          document.getElementById('srs-again').click();
+        } else if (e.key === '2') {
+          document.getElementById('srs-hard').click();
+        } else if (e.key === '3') {
+          document.getElementById('srs-good').click();
+        } else if (e.key === '4') {
+          document.getElementById('srs-easy').click();
+        } else if (e.key === 's' || e.key === 'S') {
+          document.getElementById('fc-speak-front').click();
+        } else if (e.key === 'r' || e.key === 'R') {
+          document.getElementById('fc-speak-slow').click();
+        }
+      });
       document.querySelectorAll('.brush-size-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.brushSize = Number(btn.dataset.size);
