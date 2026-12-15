@@ -21,9 +21,11 @@ Cấu trúc thư mục tài liệu:
 
 ## 📸 Giao diện ứng dụng
 
-| Kho từ & Flashcard SRS | Luyện viết chữ Hán (田字格) | Tiến độ & Chuỗi ngày học |
-| :---: | :---: | :---: |
-|  |  |  |
+<p align="center">
+  <img src="screenshots/flashcard.png" width="32%" />
+  <img src="screenshots/writing.png" width="32%" />
+  <img src="screenshots/dashboard.png" width="32%" />
+</p>
 
 ---
 
